@@ -10,7 +10,8 @@ export type Meal = {
 export type MealsResponse = {
   meals: Meal[] | null;
 };
+
 export type FavContextType = {
-  favorites: string[];
-  toggleFavourite: (id: string) => void;
+  favorites: string[]; // to be stored in string array format only
+  toggleFavourite: (id: string) => void; //toggle func. will contain id- string
 };
