@@ -2,21 +2,23 @@ import { useState } from "react";
 import Recipe from "./recipe-src/recipe";
 import Favourites from "./recipe-src/Favourites";
 import useFetch from "./components/useFetch";
+import type { MealsResponse } from "./types";
 
 const App = () => {
   const [recipe, setRecipe] = useState("");
-  const [searchRecipe, setSearchRecipeRecipe] = useState("");
+  const [searchRecipe, setSearchRecipe] = useState("");
 
   //   API CALL
-  const { data, error, loading } = useFetch(
-    `https://www.themealdb.com/api/json/v1/1/search.php?s=${searchRecipe}`,
+  const { data, error, loading } = useFetch<MealsResponse>(
+    `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchRecipe)}`,
+    // encode URL component allows to use Space-search as a part of URL. as %
   );
 
   const recipes = data?.meals ?? [];
 
-  function handleSubmit(e) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSearchRecipeRecipe(recipe);
+    setSearchRecipe(recipe.trim());
     setRecipe("");
   }
   return (
@@ -77,7 +79,14 @@ const App = () => {
         </form>
       </div>
       {/* loading state & error state */}
-      {loading && <p> RECIPE COOKING...</p>} {error && <p>{error}</p>}
+      {loading && <p> RECIPE COOKING...</p>}
+
+      {/* //error message */}
+      {error && <p>{error}</p>}
+      {/* no recipe found */}
+      {!loading && !error && data && !data.meals?.length && (
+        <p>No recipes found. Search another Recipe</p>
+      )}
       {/* displaying the list */}
       <div className="grid auto-rows-auto grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1em] p-[1em] ">
         {/* here for mobile first Approach sm: tablet; lg:desktop; */}
@@ -89,7 +98,7 @@ const App = () => {
               title={meal.strMeal}
               image={meal.strMealThumb}
               description={`Category: ${meal.strCategory} \n
-                Place:${meal.strArea},${meal.strCountry}.`}
+                Place:${meal.strArea}`}
               recipe={meal.strInstructions}
             />
           ))}

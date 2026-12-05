@@ -1,4 +1,3 @@
-import React, { useContext } from "react";
 import { useFav } from "../FavContext";
 
 const Favourites = () => {

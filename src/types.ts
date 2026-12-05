@@ -1,14 +1,15 @@
 // creating 3 types of objects 1. Meal; 2. MealsResponse; 3.FavContext Type
-export type Meal = {
+export type meal = {
   idMeal: string;
   strMeal: string;
   strMealThumb: string;
   strCategory: string;
   strArea: string;
+  // strCountry: string;
   strInstructions: string;
 };
 export type MealsResponse = {
-  meals: Meal[] | null;
+  meals: meal[] | null;
 };
 
 export type FavContextType = {
