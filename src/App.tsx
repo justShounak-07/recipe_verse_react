@@ -30,8 +30,8 @@ const App = () => {
         {/* creating search filter */}
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col sm:flex-row items-center gap-3 min-h-12.5  px-3  w-full sm:w-auto border-double mx-6 mt-5 rounded-xl border bg-white
-            border-gray-200  p-4 shadow-md"
+          className="flex flex-col sm:flex-row items-center gap-3 min-h-12.5  px-2 py-2  w-full sm:w-auto border-double mx-6 mt-5 rounded-xl border bg-white
+            border-gray-200    shadow-md"
         >
           <label className="whitespace-nowrap"> Enter Recipe name: </label>
 
@@ -63,7 +63,7 @@ const App = () => {
       {error && <p>{error}</p>}
       {/* no recipe found */}
       {!loading && !error && data && !data.meals?.length && (
-        <p>No recipes found. Search another Recipe</p>
+        <p className="text-2xl p-10">No recipes found. Search another Recipe</p>
       )}
       {/* displaying the list */}
       <div className="grid auto-rows-auto grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1em] p-[1em] ">
